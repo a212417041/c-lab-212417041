@@ -4,7 +4,7 @@ CFLAGS = -std=c99 -Wall -O2
 all: grade_app
 
 grade_app: src/main.c src/grade.c src/grade.h
-	$(CC) $(CFLAGS) -o $@ src/main.c src/grade.c
+	$(CC) $(CFLAGS) -o $@ src/main.c src/grade.c -lm
 
 test_runner: tests/test_grade.c src/grade.c src/grade.h
 	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_grade.c src/grade.c -lm

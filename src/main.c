@@ -34,9 +34,12 @@ int main(void)
     printf("最高:%d  最低:%d\n", max, min);
     printf("及格人數:%d\n", count_pass(scores, n));
 
-    printf("\n座號  分數  等第\n");
-    for (i = 0; i < n; i++)
-        printf("%4d  %4d    %c\n", i + 1, scores[i], grade_letter(scores[i]));
+    printf("\n座號  原始分數  調分後  等第\n");
+    for (i = 0; i < n; i++) {
+        int curved = curve(scores[i]);
+        printf("%4d  %8d  %6d    %c\n", i + 1, scores[i], curved,
+               grade_letter(curved));
+    }
 
     /* 傳值 vs 傳址 觀念實驗 */
     int x = scores[0], y = scores[n - 1];
