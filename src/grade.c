@@ -8,35 +8,67 @@
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
 {
-    /* TODO: 用 for 迴圈把 a[0] ~ a[n-1] 加總 */
-    return 0;
+    int sum = 0;
+    int i;
+
+    for (i = 0; i < n; i++)
+        sum += a[i];
+
+    return sum;
 }
 
 double average(int sum, int n)
 {
-    /* TODO: n 為 0 時回傳 0.0;否則回傳平均
-     * 想一想:sum / n 和 (double)sum / n 有什麼不同? */
-    return 0.0;
+    if (n <= 0)
+        return 0.0;
+
+    return (double)sum / n;
 }
 
 /* ===== Level 2:分支 ===== */
 char grade_letter(int score)
 {
-    /* TODO: 用 if / else if 判斷等第 */
-    return '?';
+    if (score >= 90)
+        return 'A';
+    if (score >= 80)
+        return 'B';
+    if (score >= 70)
+        return 'C';
+    if (score >= 60)
+        return 'D';
+    return 'F';
 }
 
 /* ===== Level 3:陣列 + 傳址 ===== */
 int count_pass(int a[], int n)
 {
-    /* TODO */
-    return 0;
+    int count = 0;
+    int i;
+
+    for (i = 0; i < n; i++)
+        if (a[i] >= 60)
+            count++;
+
+    return count;
 }
 
 void min_max(int a[], int n, int *min, int *max)
 {
-    /* TODO: 先令 *min = *max = a[0],再用迴圈更新
-     * 想一想:為什麼這裡要用 *min 而不是 min? */
+    int i;
+
+    if (n <= 0) {
+        *min = 0;
+        *max = 0;
+        return;
+    }
+
+    *min = *max = a[0];
+    for (i = 1; i < n; i++) {
+        if (a[i] < *min)
+            *min = a[i];
+        if (a[i] > *max)
+            *max = a[i];
+    }
 }
 
 /* ===== Level 4:傳值 vs 傳址 ===== */
@@ -51,11 +83,20 @@ void swap_by_value(int x, int y)
 
 void swap(int *x, int *y)
 {
-    /* TODO: 用指標交換兩個變數的值 */
+    int t = *x;
+    *x = *y;
+    *y = t;
 }
 
 /* ===== Level 5:泡沫排序 ===== */
 void bubble_sort(int a[], int n)
 {
-    /* TODO: 兩層迴圈,相鄰兩數比較,前面比較大就呼叫 swap(&a[j], &a[j+1]) */
+    int i, j;
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1])
+                swap(&a[j], &a[j + 1]);
+        }
+    }
 }
