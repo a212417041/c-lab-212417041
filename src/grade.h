@@ -15,6 +15,9 @@ double average(int sum, int n);
 /* Level 2 分支:90↑ A, 80↑ B, 70↑ C, 60↑ D, 其餘 F */
 char grade_letter(int score);
 
+/* 調分公式:sqrt(score) × 10 */
+int curve(int score);
+
 /* Level 3 迴圈 + 陣列:回傳及格(>=60)人數 */
 int count_pass(int a[], int n);
 
