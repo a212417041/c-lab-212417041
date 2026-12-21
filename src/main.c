@@ -49,11 +49,25 @@ int main(void)
     swap(&x, &y);
     printf("[實驗] 傳址交換後 x=%d, y=%d\n", x, y);
 
-    bubble_sort(scores, n);
+    int swaps = 0;
+    bubble_sort_count(scores, n, &swaps);
     printf("\n排序後(小到大):");
     for (i = 0; i < n; i++)
         printf(" %d", scores[i]);
-    printf("\n");
+    printf("\n交換次數:%d\n", swaps);
+
+    {
+        int sorted[] = {55, 61, 78, 88, 92};
+        int b5_swaps = 0, b5_runs = 0;
+        int early_swaps = 0, early_runs = 0;
+
+        bubble_sort_count_runs(sorted, 5, &b5_swaps, &b5_runs);
+        bubble_sort_count_early(sorted, 5, &early_swaps, &early_runs);
+        printf("\n已排序陣列比較(55 61 78 88 92)\n");
+        printf("B5: 交換次數=%d, 執行輪數=%d\n", b5_swaps, b5_runs);
+        printf("提早結束:交換次數=%d, 執行輪數=%d\n",
+               early_swaps, early_runs);
+    }
 
     return 0;
 }
